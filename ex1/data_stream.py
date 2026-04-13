@@ -118,7 +118,8 @@ class DataStream:
                     handled = True
                     break
             if not handled:
-                print(f"DataStream error - Can't process element in stream: {element}")
+                print(f"DataStream error - Can't process element "
+                      f"in stream: {element}")
 
     def print_processors_stats(self) -> None:
         print("== DataStream statistics ==")
@@ -126,7 +127,9 @@ class DataStream:
             print("No processor found, no data")
             return
 
-        any_data = any(self._totals.get(proc, 0) > 0 for proc in self._processors)
+        any_data = any(
+            self._totals.get(proc, 0) > 0 for proc in self._processors
+        )
         if not any_data:
             print("No processor found, no data")
             return
@@ -135,7 +138,8 @@ class DataStream:
             name = proc.__class__.__name__.replace("Processor", " Processor")
             total = self._totals.get(proc, 0)
             remaining = len(proc._data)
-            print(f"{name}: total {total} items processed, remaining {remaining} on processor")
+            print(f"{name}: total {total} items processed, "
+                  f"remaining {remaining} on processor")
 
 
 if __name__ == "__main__":
@@ -156,7 +160,10 @@ if __name__ == "__main__":
         "Hello world",
         [3.14, -1, 2.71],
         [
-            {"log_level": "WARNING", "log_message": "Telnet access! Use ssh instead"},
+            {
+                "log_level": "WARNING",
+                "log_message": "Telnet access! Use ssh instead"
+            },
             {"log_level": "INFO", "log_message": "User wil is connected"},
         ],
         42,
@@ -182,7 +189,8 @@ if __name__ == "__main__":
     ds.print_processors_stats()
     print()
 
-    print("Consume some elements from the data processors: Numeric 3, Text 2, Log 1")
+    print("Consume some elements from the data processors: "
+          "Numeric 3, Text 2, Log 1")
     for _ in range(3):
         print(f"Numeric output: {num_proc.output()}")
     for _ in range(2):

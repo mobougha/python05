@@ -6,7 +6,8 @@ class DataProcessor(ABC):
     """Abstract Base Class for data processors."""
 
     def __init__(self) -> None:
-        """Initialize the data processor with an internal buffer and rank counter."""
+        """Initialize the data processor with an internal buffer
+        and rank counter."""
         self._data: list[tuple[int, str]] = []
         self._rank_counter: int = 0
 
@@ -121,7 +122,7 @@ if __name__ == "__main__":
 
     print("Test invalid ingestion of string 'foo' without prior validation:")
     try:
-        num_proc.ingest("foo")
+        num_proc.ingest("foo")  # type: ignore
     except Exception as e:
         print(f"Got exception: {e}")
 
